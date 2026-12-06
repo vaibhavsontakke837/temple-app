@@ -98,9 +98,9 @@ export default function EventGalleryScreen() {
       {Object.values(eventGallery).map((event, index) => (
         <View
           key={index}
-          style={[styles.card, { backgroundColor: theme.colors.card }]}
+          style={[styles.card, { backgroundColor: theme.colors.card, borderColor: theme.colors.border, shadowColor: theme.colors.shadow }]}
         >
-          <Text style={[styles.title, { color: theme.colors.text }]}>
+          <Text style={[styles.title, { color: theme.colors.maroon }]}>
             {event.title}
           </Text>
           <AutoCarousel images={event.images} />
@@ -121,10 +121,10 @@ const styles = StyleSheet.create({
   },
   card: {
     margin: 16,
-    borderRadius: 12,
+    borderRadius: 16,
+    borderWidth: 1,
     padding: 16,
     elevation: 3,
-    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#ccc",
+    backgroundColor: "#E5C9A0",
     marginHorizontal: 4,
   },
   description: {

@@ -37,7 +37,7 @@ export default function SettingsScreen() {
         <Switch
           value={mode === "dark"}
           onValueChange={toggleTheme}
-          trackColor={{ false: "#D1D5DB", true: theme.colors.primary }}
+          trackColor={{ false: theme.colors.border, true: theme.colors.primary }}
           thumbColor={"#FFFFFF"}
         />
       </View>
@@ -51,9 +51,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     padding: 16,
-    marginHorizontal: 16,
     marginVertical: 8,
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 1,
   },
   themeText: {

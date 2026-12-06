@@ -5,11 +5,11 @@ export default function InfoCard({ image, title, description }) {
   const { theme } = useThemeContext();
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.colors.card }]}>
+    <View style={[styles.card, { backgroundColor: theme.colors.card, borderColor: theme.colors.border, shadowColor: theme.colors.shadow }]}>
       <Image source={image} style={styles.image} />
       <View style={styles.content}>
-        <Text style={[styles.title, { color: theme.colors.text }]}>{title}</Text>
-        <Text style={[styles.description, { color: theme.colors.text }]}>
+        <Text style={[styles.title, { color: theme.colors.maroon }]}>{title}</Text>
+        <Text style={[styles.description, { color: theme.colors.textSecondary }]}>
           {description}
         </Text>
       </View>
@@ -19,11 +19,11 @@ export default function InfoCard({ image, title, description }) {
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 12,
+    borderRadius: 16,
+    borderWidth: 1,
     marginBottom: 16,
     overflow: "hidden",
     elevation: 2,
-    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -43,7 +43,6 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 14,
-    lineHeight: 20,
-    opacity: 0.8,
+    lineHeight: 21,
   },
 });

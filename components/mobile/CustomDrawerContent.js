@@ -7,6 +7,9 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { useTemple } from "../../context/TempleContext";
 import { useThemeContext } from "../../context/ThemeContext";
 import i18n from "../../i18n";
+import Constants from "expo-constants";
+
+const APP_VERSION = Constants.expoConfig?.version;
 
 export default function CustomDrawerContent(props) {
   const { t } = useTranslation();
@@ -30,10 +33,10 @@ export default function CustomDrawerContent(props) {
         />
       )}
       focused={currentRoute === route}
-      activeBackgroundColor={theme.colors.primary + "15"}
+      activeBackgroundColor={theme.colors.primary + "1F"}
       activeTintColor={theme.colors.primary}
       inactiveTintColor={theme.colors.text}
-      labelStyle={[styles.drawerLabel, { color: theme.colors.text }]}
+      labelStyle={[styles.drawerLabel, { color: currentRoute === route ? theme.colors.primary : theme.colors.text }]}
       style={styles.drawerItem}
       onPress={() => props.navigation.navigate(route)}
     />
@@ -44,15 +47,18 @@ export default function CustomDrawerContent(props) {
       <SafeAreaView style={styles.safeArea}>
         {/* Gradient Header */}
         <LinearGradient
-          colors={["#FF6B35", "#F7931E"]}
-          style={styles.header}
+          colors={theme.colors.drawerGradient}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.header, { borderBottomColor: theme.colors.gold }]}
         >
           <Image
             source={require("../../assets/gallery/6.jpg")}
-            style={styles.maharajImage}
+            style={[styles.maharajImage, { borderColor: theme.colors.goldLight }]}
           />
 
           <View style={styles.headerText}>
+            <Text style={[styles.om, { color: theme.colors.goldLight }]}>॥ श्री ॥</Text>
             <Text style={styles.title}>
               {t(`temples.${selectedTempleId}.templeName`)}
             </Text>
@@ -76,14 +82,27 @@ export default function CustomDrawerContent(props) {
         </View>
 
         {/* Footer */}
-        <View style={[styles.footer, { paddingBottom: insets.bottom + 5, borderTopColor: theme.colors.border }]}>
-          <Text style={[styles.footerText, { color: theme.colors.textSecondary }]}>
-            {t("allRightsReserved")}  
+        <View style={[styles.footer, { paddingBottom: insets.bottom + 10, borderTopColor: theme.colors.border }]}>
+          <View style={styles.footerOrnament}>
+            <View style={[styles.footerLine, { backgroundColor: theme.colors.gold }]} />
+            <View style={[styles.footerDiamond, { backgroundColor: theme.colors.gold }]} />
+            <View style={[styles.footerLine, { backgroundColor: theme.colors.gold }]} />
+          </View>
+
+          <Text style={[styles.footerLabel, { color: theme.colors.textSecondary }]}>
+            {t("footerDevelopedBy")}
           </Text>
-            <Text style={[styles.footerText, { color: theme.colors.textSecondary }]}>{t("developedBy")}</Text>
-          <Text style={[styles.footerText, { color: theme.colors.textSecondary }]}>
-            © {new Date().getFullYear()} All Rights Reserved
+          <Text style={[styles.footerName, { color: theme.colors.primary }]}>
+            {t("footerDeveloperName")}
           </Text>
+          <Text style={[styles.footerText, { color: theme.colors.textSecondary }]}>
+            {t("footerCopyright", { year: new Date().getFullYear() })}
+          </Text>
+          {!!APP_VERSION && (
+            <Text style={[styles.footerVersion, { color: theme.colors.textSecondary }]}>
+              v{APP_VERSION}
+            </Text>
+          )}
         </View>
       </SafeAreaView>
     </View>
@@ -99,7 +118,15 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
+  om: {
+    fontSize: 12,
+    fontWeight: "700",
+    letterSpacing: 2,
+    marginBottom: 4,
+  },
+
   header: {
+    borderBottomWidth: 3,
     paddingVertical: 40,
     paddingHorizontal: 20,
     flexDirection: "row",
@@ -110,8 +137,8 @@ const styles = StyleSheet.create({
     width: 90,
     height: 90,
     borderRadius: 45,
-    borderWidth: 2,
-    borderColor: "#fff",
+    borderWidth: 3,
+
     marginRight: 15,
   },
 
@@ -138,7 +165,9 @@ const styles = StyleSheet.create({
   },
 
   drawerItem: {
-    marginVertical: 0,
+    borderRadius: 12,
+    marginHorizontal: 10,
+    marginVertical: 1,
     paddingVertical: 0,
     minHeight: 48,
   },
@@ -146,7 +175,7 @@ const styles = StyleSheet.create({
   drawerLabel: {
     fontSize: 15,
     fontWeight: "600",
-    marginLeft: -10,
+    marginLeft: 8, // gap between menu icon and label
   },
 
   languageContainer: {
@@ -178,21 +207,48 @@ const styles = StyleSheet.create({
   },
 
   footer: {
-    paddingTop: 6,
-    paddingHorizontal: 15,
+    paddingTop: 10,
+    paddingHorizontal: 18,
     alignItems: "center",
-    borderTopWidth: 0.5,
+    borderTopWidth: 1,
   },
 
-  footerText: {
-    fontSize: 9,
-    textAlign: "center",
-    lineHeight: 14,
+  footerOrnament: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+
+  footerLine: { width: 28, height: 1 },
+
+  footerDiamond: {
+    width: 5,
+    height: 5,
+    marginHorizontal: 5,
+    transform: [{ rotate: "45deg" }],
+  },
+
+  footerLabel: {
+    fontSize: 11,
+    letterSpacing: 0.3,
   },
 
   footerName: {
-    fontSize: 11,
-    fontWeight: "600",
-    marginVertical: 2,
+    fontSize: 15,
+    fontWeight: "800",
+    marginTop: 2,
+    marginBottom: 6,
+  },
+
+  footerText: {
+    fontSize: 10.5,
+    textAlign: "center",
+    lineHeight: 15,
+  },
+
+  footerVersion: {
+    fontSize: 10,
+    marginTop: 4,
+    opacity: 0.7,
   },
 });

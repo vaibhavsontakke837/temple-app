@@ -1,20 +1,18 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useRef } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { useThemeContext } from "../../context/ThemeContext";
 
 export default function EventCard({ date, title, desc, isTopEvent = false, isAdvertisement = false }) {
   const { theme } = useThemeContext();
+  const c = theme.colors;
   const waveAnim = useRef(new Animated.Value(0)).current;
   const textColorAnim = useRef(new Animated.Value(0)).current;
-  
+
   useEffect(() => {
     if (isTopEvent) {
       const wave = Animated.loop(
-        Animated.timing(waveAnim, {
-          toValue: 1,
-          duration: 2000,
-          useNativeDriver: false,
-        })
+        Animated.timing(waveAnim, { toValue: 1, duration: 2000, useNativeDriver: false })
       );
       wave.start();
       return () => wave.stop();
@@ -24,68 +22,82 @@ export default function EventCard({ date, title, desc, isTopEvent = false, isAdv
   useEffect(() => {
     if (isAdvertisement) {
       const textAnim = Animated.loop(
-        Animated.timing(textColorAnim, {
-          toValue: 1,
-          duration: 1500,
-          useNativeDriver: false,
-        })
+        Animated.timing(textColorAnim, { toValue: 1, duration: 2400, useNativeDriver: false })
       );
       textAnim.start();
       return () => textAnim.stop();
     }
   }, [isAdvertisement, textColorAnim]);
-  
+
   const borderColor = waveAnim.interpolate({
     inputRange: [0, 0.5, 1],
-    outputRange: [theme.colors.primary, '#FFD700', theme.colors.primary],
+    outputRange: [c.primary, c.gold, c.primary],
   });
 
   const titleColor = textColorAnim.interpolate({
     inputRange: [0, 0.33, 0.66, 1],
-    outputRange: ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4'],
+    outputRange: [c.maroon, c.primary, c.gold, c.maroon],
   });
-  
+
   return (
-    <Animated.View 
+    <Animated.View
       style={[
-        styles.card, 
-        { 
-          backgroundColor: theme.colors.card,
-          borderWidth: isTopEvent ? 3 : 0,
-          borderColor: isTopEvent ? borderColor : 'transparent',
-        }
+        styles.card,
+        {
+          backgroundColor: c.card,
+          shadowColor: c.shadow,
+          borderWidth: isTopEvent ? 2 : 1,
+          borderColor: isTopEvent ? borderColor : c.border,
+        },
       ]}
     >
-      <Text style={[styles.date, { color: theme.colors.primary }]}>{date}</Text>
-      <Animated.Text style={[styles.title, { color: isAdvertisement ? titleColor : theme.colors.text }]}>{title}</Animated.Text>
-      <Text style={[styles.desc, { color: theme.colors.textSecondary }]}>{desc}</Text>
+      <View style={[styles.stripe, { backgroundColor: isTopEvent ? c.gold : c.primary }]} />
+      <View style={styles.body}>
+        <View style={styles.headerRow}>
+          <View style={[styles.datePill, { backgroundColor: c.cardAlt, borderColor: c.goldLight }]}>
+            <Ionicons name="calendar" size={12} color={c.primary} />
+            <Text style={[styles.date, { color: c.primaryDark }]}>{date}</Text>
+          </View>
+          {isTopEvent && <Ionicons name="star" size={16} color={c.gold} />}
+        </View>
+        <Animated.Text style={[styles.title, { color: isAdvertisement ? titleColor : c.text }]}>
+          {title}
+        </Animated.Text>
+        {!!desc && <Text style={[styles.desc, { color: c.textSecondary }]}>{desc}</Text>}
+      </View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    padding: 18,
-    borderRadius: 14,
-    marginBottom: 18,
-    elevation: 6,
-    shadowColor: "#000",
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 6 },
+    flexDirection: "row",
+    borderRadius: 16,
+    marginBottom: 14,
+    overflow: "hidden",
+    elevation: 3,
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
   },
-  date: {
-    fontSize: 13,
-    marginBottom: 4,
-    fontWeight: "600",
+  stripe: { width: 5 },
+  body: { flex: 1, padding: 16 },
+  headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 8,
   },
-  title: {
-    fontSize: 18,
-    fontWeight: "600",
+  datePill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+    borderWidth: 1,
   },
-  desc: {
-    fontSize: 15,
-    marginTop: 6,
-    lineHeight: 22,
-  },
+  date: { fontSize: 12, fontWeight: "700" },
+  title: { fontSize: 17, fontWeight: "700" },
+  desc: { fontSize: 14, marginTop: 6, lineHeight: 21 },
 });

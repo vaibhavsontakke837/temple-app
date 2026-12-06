@@ -61,7 +61,8 @@ const styles = StyleSheet.create({
   loadMoreButton: {
     paddingHorizontal: 32,
     paddingVertical: 12,
-    borderRadius: 8,
+    borderRadius: 24,
+    elevation: 3,
   },
   loadMoreText: {
     color: "#fff",

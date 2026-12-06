@@ -1,20 +1,27 @@
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { useThemeContext } from "../../context/ThemeContext";
 
 export default function HighlightCard({ icon, title, onPress }) {
   const { theme } = useThemeContext();
 
   return (
-    <TouchableOpacity 
-      style={[styles.card, { backgroundColor: theme.colors.card }]} 
+    <TouchableOpacity
+      style={[
+        styles.card,
+        { backgroundColor: theme.colors.card, borderColor: theme.colors.border, shadowColor: theme.colors.shadow },
+      ]}
       onPress={onPress}
-      activeOpacity={0.7}
+      activeOpacity={0.75}
     >
-      <View style={[styles.iconContainer, { backgroundColor: theme.colors.primary + "20" }]}>
-        <Ionicons name={icon} size={28} color={theme.colors.primary} />
-      </View>
-      <Text style={[styles.title, { color: theme.colors.text }]}>
+      <LinearGradient
+        colors={theme.colors.highlightGradient}
+        style={[styles.iconContainer, { borderColor: theme.colors.goldLight }]}
+      >
+        <Ionicons name={icon} size={26} color={theme.colors.primary} />
+      </LinearGradient>
+      <Text numberOfLines={2} style={[styles.title, { color: theme.colors.text }]}>
         {title}
       </Text>
     </TouchableOpacity>
@@ -24,27 +31,29 @@ export default function HighlightCard({ icon, title, onPress }) {
 const styles = StyleSheet.create({
   card: {
     width: "23%",
-    padding: 12,
-    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 4,
+    borderRadius: 16,
+    borderWidth: 1,
     alignItems: "center",
     marginBottom: 12,
-    elevation: 2,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    elevation: 3,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.12,
+    shadowRadius: 6,
   },
   iconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    borderWidth: 1,
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 6,
+    marginBottom: 8,
   },
   title: {
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: "700",
     textAlign: "center",
   },
 });

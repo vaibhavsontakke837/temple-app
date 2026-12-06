@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useThemeContext } from "../context/ThemeContext";
@@ -31,24 +32,42 @@ const AARTI_LINES = [
 export default function AartiScreen() {
   const { t } = useTranslation();
   const { theme } = useThemeContext();
+  const c = theme.colors;
 
   return (
     <ScrollView
-      style={[styles.container, { backgroundColor: theme.colors.cream }]}
+      style={{ flex: 1, backgroundColor: c.cream }}
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}
     >
-      <Text style={[styles.heading, { color: theme.colors.text }]}>
-        {t("aarti")}
-      </Text>
-
-      <View style={[styles.card, { backgroundColor: theme.colors.card }]}>
-        <Text style={[styles.label, { color: theme.colors.primary }]}>
-          श्री समर्थ सद्गुरू धोंडुतात्या महाराजांची आरती
-        </Text>
-        {AARTI_LINES.map((line, index) => (
-          <Text key={index} style={[styles.text, { color: theme.colors.text }]}>
-            {line}
+      <View style={[styles.card, { backgroundColor: c.card, borderColor: c.gold, shadowColor: c.shadow }]}>
+        <View style={[styles.innerBorder, { borderColor: c.goldLight }]}>
+          <View style={[styles.diyaWrap, { backgroundColor: c.cardAlt, borderColor: c.goldLight }]}>
+            <Ionicons name="flame" size={30} color={c.primary} />
+          </View>
+          <Text style={[styles.shri, { color: c.gold }]}>॥ श्री ॥</Text>
+          <Text style={[styles.heading, { color: c.maroon }]}>{t("aarti")}</Text>
+          <Text style={[styles.label, { color: c.primaryDark }]}>
+            श्री समर्थ सद्गुरू धोंडुतात्या महाराजांची आरती
           </Text>
-        ))}
+          <View style={styles.ornament}>
+            <View style={[styles.ornLine, { backgroundColor: c.gold }]} />
+            <View style={[styles.ornDiamond, { backgroundColor: c.gold }]} />
+            <View style={[styles.ornLine, { backgroundColor: c.gold }]} />
+          </View>
+
+          {AARTI_LINES.map((line, index) =>
+            line.trim() === "" ? (
+              <Text key={index} style={[styles.verseBreak, { color: c.gold }]}>✦</Text>
+            ) : (
+              <Text key={index} style={[styles.text, { color: c.text }]}>
+                {line}
+              </Text>
+            )
+          )}
+
+          <Text style={[styles.shri, { color: c.gold, marginTop: 18 }]}>॥ जय सद्गुरू ॥</Text>
+        </View>
       </View>
     </ScrollView>
   );
@@ -56,33 +75,65 @@ export default function AartiScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    padding: 18,
-  },
-  heading: {
-    fontSize: 19,
-    fontWeight: "700",
-    marginBottom: 16,
+    padding: 14,
+    paddingBottom: 40,
   },
   card: {
-    padding: 18,
-    borderRadius: 14,
-    elevation: 6,
-    shadowColor: "#000",
-    shadowOpacity: 0.08,
+    borderRadius: 20,
+    borderWidth: 2,
+    padding: 6,
+    elevation: 4,
+    shadowOpacity: 0.15,
     shadowRadius: 10,
-    shadowOffset: { width: 0, height: 6 },
+    shadowOffset: { width: 0, height: 4 },
+  },
+  innerBorder: {
+    borderRadius: 15,
+    borderWidth: 1,
+    paddingVertical: 22,
+    paddingHorizontal: 14,
+    alignItems: "center",
+  },
+  diyaWrap: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 10,
+  },
+  shri: {
+    fontSize: 14,
+    fontWeight: "700",
+    letterSpacing: 2,
+  },
+  heading: {
+    fontSize: 24,
+    fontWeight: "800",
+    marginTop: 4,
   },
   label: {
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "700",
-    marginBottom: 16,
+    marginTop: 6,
     textAlign: "center",
   },
+  ornament: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginVertical: 16,
+  },
+  ornLine: { width: 50, height: 1.5 },
+  ornDiamond: { width: 7, height: 7, marginHorizontal: 6, transform: [{ rotate: "45deg" }] },
   text: {
-    fontSize: 9,
-    lineHeight: 24,
-    marginBottom: 4,
-    fontWeight: 600,
+    fontSize: 15,
+    lineHeight: 27,
+    fontWeight: "500",
+    textAlign: "center",
+  },
+  verseBreak: {
+    fontSize: 14,
+    marginVertical: 10,
   },
 });

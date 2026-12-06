@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -28,7 +29,12 @@ export default function Information() {
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: theme.colors.cream }]}>
-      <View style={[styles.header, { backgroundColor: theme.colors.primary }]}>
+      <LinearGradient
+        colors={theme.colors.headerGradient as any}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={[styles.header, { borderColor: theme.colors.gold }]}
+      >
         <Image 
           source={require('../../assets/gallery/6.jpg')} 
           style={styles.maharajImage}
@@ -36,7 +42,7 @@ export default function Information() {
         <View style={styles.headerTextContainer}>
           <Text style={styles.headerText}>{t("JivanCharitrayLabel")}</Text>
         </View>
-      </View>
+      </LinearGradient>
 
       {bhags.map((bhag) => {
         const bhagName = t(`Information.${bhag}.name`);
@@ -44,12 +50,12 @@ export default function Information() {
         const subsections = getSubsections(bhag);
 
         return (
-          <View key={bhag} style={[styles.bhagContainer, { backgroundColor: theme.colors.card }]}>
+          <View key={bhag} style={[styles.bhagContainer, { backgroundColor: theme.colors.card, borderColor: isExpanded ? theme.colors.primary : theme.colors.border, shadowColor: theme.colors.shadow }]}>
             <TouchableOpacity
               style={styles.bhagHeader}
               onPress={() => toggleBhag(bhag)}
             >
-              <Text style={[styles.bhagTitle, { color: theme.colors.text }]}>{bhagName}</Text>
+              <Text style={[styles.bhagTitle, { color: theme.colors.maroon }]}>{bhagName}</Text>
               <Ionicons
                 name={isExpanded ? 'chevron-up' : 'chevron-down'}
                 size={24}
@@ -66,14 +72,14 @@ export default function Information() {
                   return (
                     <View key={subsection} style={[styles.subsectionContainer, { borderBottomColor: theme.colors.border }]}>
                       <TouchableOpacity
-                        style={[styles.subsectionHeader, { backgroundColor: theme.colors.cream }]}
+                        style={[styles.subsectionHeader, { backgroundColor: theme.colors.cardAlt }]}
                         onPress={() => toggleSubsection(`${bhag}-${subsection}`)}
                       >
                         <Text style={[styles.subsectionTitle, { color: theme.colors.text }]}>{subsectionData.title}</Text>
                         <Ionicons
                           name={isSubExpanded ? 'remove-circle-outline' : 'add-circle-outline'}
                           size={20}
-                          color={theme.colors.textSecondary}
+                          color={theme.colors.primary}
                         />
                       </TouchableOpacity>
 
@@ -102,7 +108,9 @@ const styles = StyleSheet.create({
     padding: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 10,
+    borderRadius: 16,
+    borderWidth: 2,
+    overflow: 'hidden',
     marginHorizontal: 16,
     marginTop: 10,
     elevation: 3,
@@ -112,7 +120,7 @@ const styles = StyleSheet.create({
     height: 60,
     borderRadius: 30,
     borderWidth: 2,
-    borderColor: '#fff',
+    borderColor: '#F3D98B',
   },
   headerTextContainer: {
     flex: 1,
@@ -120,7 +128,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headerText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: 'bold',
     color: '#fff',
     textAlign: 'center',
@@ -128,9 +136,10 @@ const styles = StyleSheet.create({
   bhagContainer: {
     marginVertical: 8,
     marginHorizontal: 16,
-    borderRadius: 8,
+    borderRadius: 14,
+    borderWidth: 1,
+    overflow: 'hidden',
     elevation: 2,
-    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,

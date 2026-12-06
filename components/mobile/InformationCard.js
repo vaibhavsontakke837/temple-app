@@ -17,6 +17,8 @@ export default function InformationCard() {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: theme.colors.white,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
     padding: theme.spacing.md,
     borderRadius: theme.radii.md,
     ...theme.shadow.soft,

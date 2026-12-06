@@ -84,8 +84,8 @@ export default function FacilitiesScreen() {
       <ScrollView
         style={[styles.container, { backgroundColor: theme.colors.cream }]}
       >
-        <View style={[styles.card, { backgroundColor: theme.colors.card }]}>
-          <Text style={[styles.title, { color: theme.colors.text }]}>
+        <View style={[styles.card, { backgroundColor: theme.colors.card, borderColor: theme.colors.border, shadowColor: theme.colors.shadow }]}>
+          <Text style={[styles.title, { color: theme.colors.maroon }]}>
             Loading...
           </Text>
         </View>
@@ -97,8 +97,8 @@ export default function FacilitiesScreen() {
     <ScrollView
       style={[styles.container, { backgroundColor: theme.colors.cream }]}
     >
-      <View style={[styles.card, { backgroundColor: theme.colors.card }]}>
-        <Text style={[styles.title, { color: theme.colors.text }]}>
+      <View style={[styles.card, { backgroundColor: theme.colors.card, borderColor: theme.colors.border, shadowColor: theme.colors.shadow }]}>
+        <Text style={[styles.title, { color: theme.colors.maroon }]}>
           {facility.name}
         </Text>
 
@@ -166,7 +166,7 @@ export default function FacilitiesScreen() {
         </View>
 
         <View style={[styles.section, { borderTopColor: theme.colors.border }]}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+          <Text style={[styles.sectionTitle, { color: theme.colors.maroon }]}>
             {facility.availableFor.title}
           </Text>
           {facility.availableFor.items.map((item, index) => (
@@ -184,7 +184,7 @@ export default function FacilitiesScreen() {
         </View>
 
         <View style={[styles.section, { borderTopColor: theme.colors.border }]}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+          <Text style={[styles.sectionTitle, { color: theme.colors.maroon }]}>
             {facility.facilitiesTitle}
           </Text>
           {facility.facilitiesList.map((item, index) => (
@@ -216,10 +216,10 @@ const styles = StyleSheet.create({
   },
   card: {
     margin: 16,
-    borderRadius: 12,
+    borderRadius: 16,
+    borderWidth: 1,
     padding: 16,
     elevation: 3,
-    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -249,7 +249,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#ccc",
+    backgroundColor: "#E5C9A0",
     marginHorizontal: 4,
   },
   descriptionSection: {

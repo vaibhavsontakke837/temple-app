@@ -23,8 +23,8 @@ function LoadingWrapper() {
 
   if (langLoading || templeLoading) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>
-        <ActivityIndicator size="large" color="#ff6600" />
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFF7EA' }}>
+        <ActivityIndicator size="large" color="#E8650A" />
       </View>
     );
   }

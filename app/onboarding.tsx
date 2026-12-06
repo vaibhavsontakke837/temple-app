@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: 'rgba(40,12,4,0.55)',
     justifyContent: 'space-between',
     paddingBottom: 40,
   },
@@ -116,7 +116,8 @@ const styles = StyleSheet.create({
     paddingBottom: 60,
   },
   title: {
-    fontSize: 32,
+    fontSize: 28,
+    lineHeight: 40,
     fontWeight: '700',
     color: '#fff',
     textAlign: 'center',
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
   activeDot: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.goldLight,
     width: 30,
   },
   buttons: {
@@ -165,6 +166,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
     paddingVertical: 15,
     borderRadius: 30,
+    borderWidth: 2,
+    borderColor: theme.colors.goldLight,
+    elevation: 4,
   },
   nextText: {
     color: '#fff',

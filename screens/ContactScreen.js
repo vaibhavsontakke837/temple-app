@@ -1,5 +1,6 @@
 import { useTemple } from "@/context/TempleContext";
 import { useThemeContext } from "@/context/ThemeContext";
+import TempleLocationCard from "@/components/mobile/TempleLocationCard";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -11,20 +12,22 @@ export default function ContactScreen() {
 
   return (
     <ScrollView contentContainerStyle={[styles.container, { backgroundColor: theme.colors.cream }]}>
-      <Text style={[styles.heading, { color: theme.colors.text }]}>{t("contact")}</Text>
+      <Text style={[styles.heading, { color: theme.colors.maroon }]}>{t("contact")}</Text>
       
-      <View style={[styles.card, { backgroundColor: theme.colors.card }]}>
+      <View style={[styles.card, { backgroundColor: theme.colors.card, borderColor: theme.colors.border, shadowColor: theme.colors.shadow }]}>
         <Text style={[styles.label, { color: theme.colors.textSecondary }]}>{t("templeNameLabel")}:</Text>
         <Text style={[styles.value, { color: theme.colors.text }]}>{t(`temples.${selectedTempleId}.templeName`)}</Text>
       </View>
 
-      <View style={[styles.card, { backgroundColor: theme.colors.card }]}>
+      <View style={[styles.card, { backgroundColor: theme.colors.card, borderColor: theme.colors.border, shadowColor: theme.colors.shadow }]}>
         <Text style={[styles.label, { color: theme.colors.textSecondary }]}>{t("templeAddressLabel")}:</Text>
         <Text style={[styles.value, { color: theme.colors.text }]}>{t(`temples.${selectedTempleId}.address`)}</Text>
       </View>
 
-      <View style={[styles.card, { backgroundColor: theme.colors.card }]}>
-        <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>{t("contactPersonsLabel")}</Text>
+      <TempleLocationCard />
+
+      <View style={[styles.card, { backgroundColor: theme.colors.card, borderColor: theme.colors.border, shadowColor: theme.colors.shadow }]}>
+        <Text style={[styles.sectionTitle, { color: theme.colors.maroon }]}>{t("contactPersonsLabel")}</Text>
         
         <View style={[styles.contactPerson, { borderBottomColor: theme.colors.border }]}>
           <Text style={[styles.label, { color: theme.colors.textSecondary }]}>{t("presidentContactLabel")}:</Text>
@@ -57,10 +60,10 @@ const styles = StyleSheet.create({
   },
   card: {
     padding: 16,
-    borderRadius: 8,
+    borderRadius: 16,
+    borderWidth: 1,
     marginBottom: 16,
     elevation: 2,
-    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
@@ -90,6 +93,6 @@ const styles = StyleSheet.create({
   },
   phone: {
     fontSize: 16,
-    textDecorationLine: "underline",
+    fontWeight: "700",
   },
 });

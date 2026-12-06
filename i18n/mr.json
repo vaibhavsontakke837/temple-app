@@ -12,8 +12,9 @@
   "information": "इतिहास",
   "location": "स्थान",
   "facilities": "सुविधा",
-  "allRightsReserved": "या ॲपचे सर्व हक्क ॲपचे निर्माते ",
-  "developedBy": "वैभव सोनटक्के व संस्थान विराळ यांच्याकडे असतील.",
+  "footerDevelopedBy": "ॲपचे निर्माते",
+  "footerDeveloperName": "वैभव सोनटक्के",
+  "footerCopyright": "© {{year}} वैभव सोनटक्के व संस्थान विराळ. सर्व हक्क राखीव.",
 
   "language": "भाषा",
   "english": "इंग्रजी",
@@ -38,6 +39,9 @@
 
   "templeHighlights": "मंदिर विशेष",
   "showAll": "सर्व पहा",
+  "dailyThought": "आजचा सुविचार",
+  "blessingFooter": "॥ जय सद्गुरू धोंडूतात्या महाराज ॥",
+  "blessingFooterSub": "श्री महाराजांची कृपा सर्व भक्तांवर राहो",
   "showLess": "कमी पहा",
   "godsCharmatkar": "महाराजांचे चमत्कार",
   "historicalPlaces": "ऐतिहासिक स्थळे",
@@ -80,6 +84,9 @@
   "presidentContactLabel": "अध्यक्ष",
   "secretaryContactLabel": "सचिव",
   "contactPersonsLabel": "संपर्क व्यक्ती:",
+  "templeLocationLabel": "मंदिराचे स्थान",
+  "getDirections": "मार्ग पहा",
+  "openInMaps": "गूगल मॅप्स मध्ये उघडा",
   "JivanCharitrayLabel": "श्री समर्थ सद्गुरू धोंडूतात्या महाराज यांचे संपूर्ण जीवनचरित्र",
    "loadMore": "आणखी लोड करा",
   "eventsDatatop": {

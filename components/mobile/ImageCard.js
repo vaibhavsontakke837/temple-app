@@ -14,6 +14,8 @@ const styles = StyleSheet.create({
     borderRadius: theme.radii.md,
     overflow: "hidden",
     backgroundColor: theme.colors.white,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
     ...theme.shadow.soft,
     position: "relative",
   },
