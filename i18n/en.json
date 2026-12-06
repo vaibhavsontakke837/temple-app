@@ -32,6 +32,9 @@
   "donation": "Donation",
   "contact": "Contact",
   "settings": "Settings",
+  "themeLabel": "Theme",
+  "lightMode": "Light Mode",
+  "darkMode": "Dark Mode",
 
   "dailyTimings": "Temple Timings",
   "openTime": "Open Time",

@@ -4,6 +4,12 @@ import i18n from "../i18n/index";
 
 const LANGUAGE_KEY = "@app_language";
 
+// For now the app is Marathi only: the language choice is hidden in Settings and
+// any previously saved choice (e.g. English) is ignored.
+// Set to true to bring back the English / Marathi option.
+export const LANGUAGE_SWITCH_ENABLED = false;
+const DEFAULT_LANGUAGE = "mr";
+
 const LanguageContext = createContext(null);
 
 export const LanguageProvider = ({ children }) => {
@@ -13,8 +19,10 @@ export const LanguageProvider = ({ children }) => {
   useEffect(() => {
     const loadLanguage = async () => {
       try {
-        const savedLanguage = await AsyncStorage.getItem(LANGUAGE_KEY);
-        const languageToUse = savedLanguage || "mr";
+        const savedLanguage = LANGUAGE_SWITCH_ENABLED
+          ? await AsyncStorage.getItem(LANGUAGE_KEY)
+          : null;
+        const languageToUse = savedLanguage || DEFAULT_LANGUAGE;
         setCurrentLanguage(languageToUse);
         await i18n.changeLanguage(languageToUse);
       } catch (e) {

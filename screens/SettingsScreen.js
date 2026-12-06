@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Switch, StyleSheet, Text, View } from "react-native";
-import { useLanguage } from "../context/LanguageContext";
+import { LANGUAGE_SWITCH_ENABLED, useLanguage } from "../context/LanguageContext";
 import { useThemeContext } from "../context/ThemeContext";
 
 import LanguageCard from "../components/mobile/LanguageCard";
@@ -14,25 +14,30 @@ export default function SettingsScreen() {
 
   return (
     <ScreenContainer>
-      <SectionHeader title={t("language")} />
+      {/* Language choice is hidden while the app is Marathi only (see LanguageContext). */}
+      {LANGUAGE_SWITCH_ENABLED && (
+        <>
+          <SectionHeader title={t("language")} />
 
-      <LanguageCard
-        title={t("english")}
-        selected={currentLanguage === "en"}
-        onPress={() => changeLanguage("en")}
-      />
+          <LanguageCard
+            title={t("english")}
+            selected={currentLanguage === "en"}
+            onPress={() => changeLanguage("en")}
+          />
 
-      <LanguageCard
-        title={t("marathi")}
-        selected={currentLanguage === "mr"}
-        onPress={() => changeLanguage("mr")}
-      />
+          <LanguageCard
+            title={t("marathi")}
+            selected={currentLanguage === "mr"}
+            onPress={() => changeLanguage("mr")}
+          />
+        </>
+      )}
 
-      <SectionHeader title="Theme" style={{ marginTop: 20 }} />
-      
+      <SectionHeader title={t("themeLabel")} style={LANGUAGE_SWITCH_ENABLED ? { marginTop: 20 } : null} />
+
       <View style={[styles.themeCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}>
         <Text style={[styles.themeText, { color: theme.colors.text }]}>
-          {mode === "light" ? "Light Mode" : "Dark Mode"}
+          {mode === "light" ? t("lightMode") : t("darkMode")}
         </Text>
         <Switch
           value={mode === "dark"}
